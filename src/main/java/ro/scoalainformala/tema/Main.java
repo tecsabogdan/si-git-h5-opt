@@ -4,11 +4,18 @@ package ro.scoalainformala.tema;
 public class Main {
     public static void main(String[] args) {
 
-        System.out.println("Hello and welcome!");
+        SalesRepresentative[] reps = {
+                new SalesRepresentative(10, 500),
+                new SalesRepresentative(7, 800),
+                new SalesRepresentative(5, 1300)
+        };
 
-        for (int i = 1; i <= 5; i++) {
+        SalesSorter sorter = new SalesSorter();
+        SalesRepresentative[] sorted = sorter.sort(reps);
 
-            System.out.println("i = " + i);
+        System.out.println("Sales representative sorted by revenue:");
+        for (SalesRepresentative rep : sorted) {
+            System.out.println(rep);
         }
     }
 }
